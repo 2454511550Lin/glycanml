@@ -38,6 +38,36 @@ pip install dill biopandas biopython e3nn wandb tensorboard tensorboardX
 pip install glycowork[draw]
 ```
 
+Note: if there is a gcc issue, use
+```bash
+module load gcc/10.3.0 && export CC=gcc CXX=g++ && pip install dill biopandas biopython e3nn wandb tensorboard tensorboardX
+```
+
+### Troubleshooting ###
+
+**PyTorch import error (`iJIT_NotifyEvent` symbol):** If you encounter `ImportError: undefined symbol: iJIT_NotifyEvent`, reinstall PyTorch via pip instead of conda:
+```bash
+pip uninstall torch torchvision torchaudio
+pip install torch==1.12.1+cu113 torchvision==0.13.1+cu113 torchaudio==0.12.1 --extra-index-url https://download.pytorch.org/whl/cu113
+```
+
+**NumPy 2.x incompatibility:** If you see `_ARRAY_API not found` errors from rdkit or other packages, downgrade NumPy:
+```bash
+pip install "numpy<2"
+```
+
+**glycowork Python 3.9 syntax error:** If you get `TypeError: unsupported operand type(s) for |: 'type' and 'type'`, install an older version of glycowork:
+```bash
+pip install "glycowork<1.3"
+```
+
+**GCC version too old for GNN models:** Graph neural network models (GCN, RGCN, GAT, GIN, CompGCN, MPNN) require C++ JIT compilation and need GCC 5.0+. If you see `c++: error: unrecognized command line option '-std=c++14'`, load a newer GCC before running:
+```bash
+module load gcc/10.3.0 && export CC=gcc CXX=g++
+python scripts/run_single.py --config ./configs/single_task/RGCN/$yaml_config --gpus [0] --seed 0
+```
+Note: Sequence-based models (CNN, ResNet, LSTM, BERT) do not require this.
+
 ## Model Training ##
 
 ### Experimental Configurations

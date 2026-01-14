@@ -12,7 +12,6 @@ task:
   model:
     class: GlycanMPNN
     num_unit: 143
-    num_relation: 84  
     input_dim: 143
     edge_input_dim: 84
     hidden_dim: 128
@@ -21,7 +20,7 @@ task:
   criterion: ce
   metric: ["acc", "mcc"]
   num_mlp_layer: 2
-  num_class: 2
+  num_class: 3
 
 metric: accuracy [link]
 

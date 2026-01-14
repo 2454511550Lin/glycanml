@@ -20,7 +20,7 @@ task:
   criterion: ce
   metric: ["acc", "mcc"]
   num_mlp_layer: 2
-  num_class: 2
+  num_class: 3
 
 metric: accuracy [link]
 

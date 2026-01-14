@@ -7,6 +7,7 @@ dataset:
   unit_feature: default
   link_feature: default
 
+task:
   class: GlycanPropertyPrediction
   model:
     class: GlycanBERT
